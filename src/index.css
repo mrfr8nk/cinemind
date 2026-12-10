@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Design tokens — cinematic dark product: near-black canvas, single amber-gold accent.
+   Netflix/Apple TV grade, mobile-first. */
+:root {
+  --canvas: #08090C;
+  --surface: #101218;
+  --surface-2: #181B23;
+  --ink: #F4F5F7;
+  --muted: #9CA0AA;
+  --line: #262A33;
+  --brand: #F5B544;
+  --brand-hover: #FFCB6B;
+  --brand-ink: #14100a;
+  --ok: #3DD68C;
+  --danger: #F0616D;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-ok: var(--ok);
+  --color-danger: var(--danger);
+  --radius: 14px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+
+::selection { background: var(--brand); color: var(--brand-ink); }
+
+/* card poster grid */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* subtle grain/vignette for hero */
+.hero-vignette {
+  background:
+    radial-gradient(120% 80% at 70% 10%, rgba(245,181,68,0.10), transparent 55%),
+    radial-gradient(90% 70% at 10% 90%, rgba(60,120,255,0.08), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
